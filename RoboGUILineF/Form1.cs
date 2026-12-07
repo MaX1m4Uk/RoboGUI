@@ -9,7 +9,7 @@ namespace RoboGUILineF
     {
         TcpListener server = null;
         byte[] sizeBytes = new byte[4];
-        byte[] controlBytes = new byte[1];
+        byte[] controlBytes = new byte[2];
         Int32 port = 13000;
         IPAddress localAddr = IPAddress.Parse("127.0.0.1");
         Process pythonProcess;
@@ -101,7 +101,7 @@ namespace RoboGUILineF
             {
                 currentColor = 12;
             }
-            else if (colorPresetCBox.Text == "Yellor")
+            else if (colorPresetCBox.Text == "Yellow")
             {
                 currentColor = 13;
             }

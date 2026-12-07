@@ -34,7 +34,7 @@ GOAL_RADIUS = 0.4
 
 GREEN_LO = np.array([40, 80, 60], np.uint8)
 GREEN_HI = np.array([85, 255, 255], np.uint8)
-GREEN_STOP_FRAC = 0.12
+GREEN_STOP_FRAC = 0.8
 
 FOLLOW, TURN_LEFT, ARC_RIGHT, DONE = 'FOLLOW', 'TURN_LEFT', 'ARC_RIGHT', 'DONE'
 

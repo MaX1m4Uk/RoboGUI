@@ -9,7 +9,7 @@ namespace RoboGUILineF
     {
         TcpListener server = null;
         byte[] sizeBytes = new byte[4];
-        byte[] controlBytes = new byte[2];
+        byte[] controlBytes = new byte[1];
         Int32 port = 13000;
         IPAddress localAddr = IPAddress.Parse("127.0.0.1");
         Process pythonProcess;
@@ -26,7 +26,8 @@ namespace RoboGUILineF
         async Task GetStreamAsync()
         {
             server.Start();
-            pythonProcess = Process.Start("D:\\Global Env\\openCV\\python.exe", "D:\\C#\\RoboGUI\\copeliaLab7.py");
+            pythonProcess = Process.Start("D:\\Global Env\\openCV\\python.exe", "D:\\C#\\RoboGUI\\copeliaLab8.py");
+            //pythonProcess = Process.Start("D:\\Global Env\\openCV\\python.exe", "D:\\C#\\RoboGUI\\copeliaLab7.py");
             //pythonProcess = Process.Start("D:\\Global Env\\openCV\\python.exe", "D:\\C#\\RoboGUI\\copeliaLab6.py");
             //pythonProcess = Process.Start("cmd.exe","/k \"\"D:\\Global Env\\openCV\\python.exe\" \"D:\\C#\\RoboGUI\\openCVLab2.py\"\"");
             client = await server.AcceptTcpClientAsync();
@@ -67,7 +68,7 @@ namespace RoboGUILineF
         void sendByte()
         {
             controlBytes[0] = Convert.ToByte(start);
-            controlBytes[1] = Convert.ToByte(currentColor);
+            //controlBytes[1] = Convert.ToByte(currentColor);
             stream.Write(controlBytes);
         }
         public Form1()

@@ -9,17 +9,25 @@ namespace RoboGUILineF
     {
         TcpListener server = null;
         byte[] sizeBytes = new byte[4];
-        byte[] controlBytes = new byte[14];
+        byte[] controlBytes = new byte[1];
         Int32 port = 13000;
         IPAddress localAddr = IPAddress.Parse("127.0.0.1");
         Process pythonProcess;
         TcpClient client;
-        Int16 start = 1;
+        Int16 start = 1, currentColor = 10;
+        List<string> colors = new List<string>
+        {
+            "Red",
+            "Green",
+            "Blue",
+            "Yellow"
+        };
         NetworkStream stream;
         async Task GetStreamAsync()
         {
             server.Start();
-            pythonProcess = Process.Start("D:\\Global Env\\openCV\\python.exe", "D:\\C#\\RoboGUI\\copeliaLab6.py");
+            pythonProcess = Process.Start("D:\\Global Env\\openCV\\python.exe", "D:\\C#\\RoboGUI\\copeliaLab7.py");
+            //pythonProcess = Process.Start("D:\\Global Env\\openCV\\python.exe", "D:\\C#\\RoboGUI\\copeliaLab6.py");
             //pythonProcess = Process.Start("cmd.exe","/k \"\"D:\\Global Env\\openCV\\python.exe\" \"D:\\C#\\RoboGUI\\openCVLab2.py\"\"");
             client = await server.AcceptTcpClientAsync();
 
@@ -59,11 +67,13 @@ namespace RoboGUILineF
         void sendByte()
         {
             controlBytes[0] = Convert.ToByte(start);
+            controlBytes[1] = Convert.ToByte(currentColor);
             stream.Write(controlBytes);
         }
         public Form1()
         {
             InitializeComponent();
+            colorPresetCBox.DataSource = colors;
             server = new TcpListener(localAddr, port);
         }
 
@@ -76,6 +86,26 @@ namespace RoboGUILineF
         private async void startBroadcast_Click(object sender, EventArgs e)
         {
             await GetStreamAsync();
+        }
+
+        private void colorPresetCBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (colorPresetCBox.Text == "Red") {
+                currentColor = 10;
+            }
+            else if (colorPresetCBox.Text == "Green")
+            {
+                currentColor = 11;
+            }
+            else if (colorPresetCBox.Text == "Blue")
+            {
+                currentColor = 12;
+            }
+            else if (colorPresetCBox.Text == "Yellor")
+            {
+                currentColor = 13;
+            }
+            sendByte();
         }
     }
 }

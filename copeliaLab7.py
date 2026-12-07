@@ -223,7 +223,8 @@ while not connectionLost:
                 vL, vR = v + u, v - u
         else:
             vL = vR = 0.3 * V_MAX
-
+            
+    print(state, f'en={en:+.2f} area={areaFrac*100:.2f}% lost={lost} vL={vL:.2f} vR={vR:.2f}')
     setWheels(vL, vR)
 
     drawOverlay(frame_complete, target, state, f'en={en:+.2f} area={areaFrac * 100:.1f}% vL={vL:.2f} vR={vR:.2f}')

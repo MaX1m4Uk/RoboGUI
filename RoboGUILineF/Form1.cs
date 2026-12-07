@@ -9,12 +9,12 @@ namespace RoboGUILineF
     {
         TcpListener server = null;
         byte[] sizeBytes = new byte[4];
-        byte[] controlBytes = new byte[1];
+        byte[] controlBytes = new byte[8];
         Int32 port = 13000;
         IPAddress localAddr = IPAddress.Parse("127.0.0.1");
         Process pythonProcess;
         TcpClient client;
-        Int16 start = 1, currentColor = 10;
+        Int16 start = 1, currentColor = 10, mode = 2, baseSize = 3, baseDenoise = 0, stereoAlgo = 1, numDispLevel = 4, blockSize = 5, showDistance = 1;
         List<string> colors = new List<string>
         {
             "Red",
@@ -26,7 +26,8 @@ namespace RoboGUILineF
         async Task GetStreamAsync()
         {
             server.Start();
-            pythonProcess = Process.Start("D:\\Global Env\\openCV\\python.exe", "D:\\C#\\RoboGUI\\copeliaLab8.py");
+            pythonProcess = Process.Start("D:\\Global Env\\openCV\\python.exe", "D:\\C#\\RoboGUI\\openCVLab9.py");
+            //pythonProcess = Process.Start("D:\\Global Env\\openCV\\python.exe", "D:\\C#\\RoboGUI\\copeliaLab8.py");
             //pythonProcess = Process.Start("D:\\Global Env\\openCV\\python.exe", "D:\\C#\\RoboGUI\\copeliaLab7.py");
             //pythonProcess = Process.Start("D:\\Global Env\\openCV\\python.exe", "D:\\C#\\RoboGUI\\copeliaLab6.py");
             //pythonProcess = Process.Start("cmd.exe","/k \"\"D:\\Global Env\\openCV\\python.exe\" \"D:\\C#\\RoboGUI\\openCVLab2.py\"\"");
@@ -68,6 +69,13 @@ namespace RoboGUILineF
         void sendByte()
         {
             controlBytes[0] = Convert.ToByte(start);
+            controlBytes[1] = Convert.ToByte(mode);
+            controlBytes[2] = Convert.ToByte(baseSize);
+            controlBytes[3] = Convert.ToByte(baseDenoise);
+            controlBytes[4] = Convert.ToByte(stereoAlgo);
+            controlBytes[5] = Convert.ToByte(numDispLevel);
+            controlBytes[6] = Convert.ToByte(blockSize);
+            controlBytes[7] = Convert.ToByte(showDistance);
             //controlBytes[1] = Convert.ToByte(currentColor);
             stream.Write(controlBytes);
         }
@@ -91,7 +99,8 @@ namespace RoboGUILineF
 
         private void colorPresetCBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (colorPresetCBox.Text == "Red") {
+            if (colorPresetCBox.Text == "Red")
+            {
                 currentColor = 10;
             }
             else if (colorPresetCBox.Text == "Green")
@@ -105,6 +114,16 @@ namespace RoboGUILineF
             else if (colorPresetCBox.Text == "Yellow")
             {
                 currentColor = 13;
+            }
+            sendByte();
+        }
+
+        private void modeView_Click(object sender, EventArgs e)
+        {
+            mode++;
+            if (mode == 4)
+            {
+                mode = 0;
             }
             sendByte();
         }

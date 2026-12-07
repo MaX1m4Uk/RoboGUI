@@ -33,6 +33,7 @@
             startBroadcast = new Button();
             button1 = new Button();
             colorPresetCBox = new ComboBox();
+            modeView = new Button();
             ((System.ComponentModel.ISupportInitialize)videoView).BeginInit();
             SuspendLayout();
             // 
@@ -83,11 +84,22 @@
             colorPresetCBox.TabIndex = 17;
             colorPresetCBox.SelectedIndexChanged += colorPresetCBox_SelectedIndexChanged;
             // 
+            // modeView
+            // 
+            modeView.Location = new Point(12, 455);
+            modeView.Name = "modeView";
+            modeView.Size = new Size(150, 46);
+            modeView.TabIndex = 18;
+            modeView.Text = "Mode";
+            modeView.UseVisualStyleBackColor = true;
+            modeView.Click += modeView_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1264, 681);
+            Controls.Add(modeView);
             Controls.Add(colorPresetCBox);
             Controls.Add(button1);
             Controls.Add(startBroadcast);
@@ -106,5 +118,6 @@
         private Button startBroadcast;
         private Button button1;
         private ComboBox colorPresetCBox;
+        private Button modeView;
     }
 }
